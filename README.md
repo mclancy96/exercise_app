@@ -36,6 +36,10 @@ The image is published to Docker Hub as **`mclancy96/exercise_app`**, so there's
 - **Exercises:** search the list; admins add and edit them. An exercise that's in a routine can't be deleted.
 - **Me:** light/dark/system appearance, your account, and (admins) user management.
 - **Home Screen:** in Safari, Share → Add to Home Screen. It opens full screen with its own icon.
+- **Service worker:** browsers only allow one on HTTPS or `localhost`, so over plain `http://<nas-ip>:3000` the app
+  simply runs without it. Where it is allowed it saves the stylesheets, scripts, sounds and icons so pages load
+  faster, and shows a "Can't reach the app" screen instead of a browser error when the NAS is off. It never stores
+  routines, workouts or any page, so there is no offline mode and nothing can be out of date.
 
 ## Users and sign-in
 

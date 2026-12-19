@@ -13,7 +13,8 @@ Rails.application.routes.draw do
   namespace :admin do
     resources :users, except: :show
   end
-  get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
+  get "manifest" => "rails/pwa#manifest", as: :pwa_manifest, defaults: { format: "json" }
+  get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker, defaults: { format: "js" }
   root "home#show"
 
   # Defines the root path route ("/")
