@@ -1,11 +1,37 @@
+<% content_for :title, @routine.name %>
+<%= page_header(@routine.name, subtitle: pluralize(@routine.routine_exercises.size, "exercise"),
+                back: { path: routines_path, label: "Routines" }) do %>
+  <%= link_to edit_routine_path(@routine), class: "btn btn-ghost" do %><%= icon("pen") %> Edit<% end %>
+<% end %>
 
-<%= pb_rails('title', props: {tag: 'h1', size: 1, text: @routine.name}) %>
+<% days = @routine.active_days %>
+<% if days.empty? %>
+  <section class="card empty">
+    <p class="muted">Nothing scheduled yet.</p>
+    <%= link_to "Add exercises", edit_routine_path(@routine), class: "btn btn-primary" %>
+  </section>
+<% end %>
 
-<%= render 'exercises_table', routine_exercises: @routine_exercises %>
-
-<div>
-  <%= link_to "Edit this routine", edit_routine_path(@routine) %> |
-  <%= link_to "Back to routines", routines_path %>
-
-  <%= button_to "Destroy this routine", @routine, method: :delete %>
-</div>
+<% days.each do |day| %>
+  <% items = @routine.scheduled_on(day) %>
+  <section class="card day-card <%= 'is-today' if day == @today %>">
+    <div class="day-card-head">
+      <h2><%= day_label(day) %><% if day == @today %> <span class="pill">Today</span><% end %></h2>
+      <% if day == @today %>
+        <%= link_to workout_routine_path(@routine), class: "btn btn-primary btn-sm" do %><%= icon("play") %> Start<% end %>
+      <% end %>
+    </div>
+    <ol class="plain-list">
+      <% items.each do |item| %>
+        <li class="row">
+          <%= exercise_thumb(item.exercise) %>
+          <div class="row-main">
+            <strong><%= item.exercise.name %></strong>
+            <span class="muted"><%= prescription(item) %></span>
+          </div>
+          <%= link_to icon("pen"), edit_routine_exercise_path(item), class: "icon-btn", "aria-label": "Edit #{item.exercise.name}" %>
+        </li>
+      <% end %>
+    </ol>
+  </section>
+<% end %>

@@ -1,27 +1,31 @@
-
 <% content_for :title, "Routines" %>
-
-<%= pb_rails('flex', props: {justify: 'between'}) do %>
-  <%= pb_rails('flex/flex_item') do %>
-    <%= pb_rails('title', props: {tag: 'h1', text: 'Routines'}) %>
-  <% end %>
-  <%= pb_rails('flex/flex_item') do %>
-    <%= pb_rails("button", props: { text: "New Routine", aria: { label: "New Routine" }, tag: "a", link: new_routine_path }) %>
-  <% end %>
+<%= page_header("Routines", subtitle: pluralize(@routines.size, "routine")) do %>
+  <%= link_to new_routine_path, class: "btn btn-primary" do %><%= icon("plus") %> New<% end %>
 <% end %>
 
-<%= pb_rails("table", props: { collapse: "sm" }) do %>
-  <thead>
-    <tr>
-      <th>Name</th>
-      <th>Edit</th>
-      <th>Delete</th>
-      <th>Workout</th>
-    </tr>
-  </thead>
-  <tbody>
-    <% @routines.each do |routine| %>
-      <%= render "routine_row", routine: routine %>
-    <% end %>
-  </tbody>
+<% if @routines.empty? %>
+  <section class="card empty"><p class="muted">No routines yet. Create one, then add exercises for each day.</p></section>
 <% end %>
+
+<div class="stack">
+  <% @routines.each do |routine| %>
+    <% days = routine.active_days %>
+    <article class="card routine-card">
+      <%= link_to routine_path(routine), class: "routine-link" do %>
+        <h2><%= routine.name %></h2>
+        <p class="muted"><%= pluralize(routine.routine_exercises.size, "exercise") %></p>
+        <div class="day-chips" aria-label="Days">
+          <% Routine::DAYS.each do |day| %>
+            <span class="day-chip <%= 'on' if days.include?(day) %>"><%= day_label(day, short: true).first(2) %></span>
+          <% end %>
+        </div>
+      <% end %>
+      <div class="routine-actions">
+        <%= link_to workout_routine_path(routine), class: "btn btn-primary btn-sm" do %><%= icon("play") %> Workout<% end %>
+        <%= link_to "Edit", edit_routine_path(routine), class: "btn btn-ghost btn-sm" %>
+        <%= button_to "Delete", routine_path(routine), method: :delete, class: "btn btn-danger btn-sm",
+                      form: { data: { turbo_confirm: "Delete #{routine.name}, its schedule and its workout history?" } } %>
+      </div>
+    </article>
+  <% end %>
+</div>

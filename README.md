@@ -22,6 +22,18 @@ The image is published to Docker Hub as **`mclancy96/exercise_app`**, so there's
 
 **Updating:** pull the latest image and recreate the container. Your data folder is untouched.
 
+## Using the app
+
+- **Today:** the first screen shows what's scheduled today, with a big **Start** button, and a week strip showing
+  how many exercises each day has. On a rest day it tells you what's next.
+- **Routines:** each routine shows its days and exercise count. Open one to see the schedule by day. Edit it to add
+  or remove exercises, and **Workout** runs it.
+- **Workout:** one exercise at a time with the set, reps or a countdown timer. Timers beep and vibrate when done, the
+  screen stays awake, and **Back** steps back one turn. Exercises done per side get a Right and a Left turn.
+- **Exercises:** search the list; admins add and edit them. An exercise that's in a routine can't be deleted.
+- **Me:** light/dark/system appearance, your account, and (admins) user management.
+- **Home Screen:** in Safari, Share → Add to Home Screen. It opens full screen with its own icon.
+
 ## Users and sign-in
 
 The first time you open the app it asks you to create the admin account. That account takes ownership of

@@ -1,0 +1,30 @@
+<title><%= [content_for(:title), "Exercise"].compact.join(" · ") %></title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<%= render "layouts/theme" %>
+<script>
+  // Draw edge-to-edge only when opened from the Home Screen. In the Safari browser, edge-to-edge puts the bottom
+  // tab bar behind Safari's own toolbar.
+  (function () {
+    if (!(window.navigator.standalone || window.matchMedia("(display-mode: standalone)").matches)) return;
+    function edgeToEdge() {
+      var meta = document.querySelector('meta[name="viewport"]');
+      if (meta && meta.content.indexOf("viewport-fit") === -1) meta.content += ",viewport-fit=cover";
+    }
+    edgeToEdge();
+    document.addEventListener("turbo:render", edgeToEdge);
+  })();
+</script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Exercise">
+<meta name="theme-color" content="#0f1a3a">
+<%= csrf_meta_tags %>
+<%= csp_meta_tag %>
+<link rel="manifest" href="<%= pwa_manifest_path(format: :json) %>">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="shortcut icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<%= stylesheet_link_tag "playbook", "data-turbo-track": "reload" %>
+<%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+<%= javascript_importmap_tags %>

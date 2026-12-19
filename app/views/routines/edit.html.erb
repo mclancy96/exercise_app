@@ -1,16 +1,28 @@
-<% content_for :title, "Editing routine" %>
+<% content_for :title, "Edit #{@routine.name}" %>
+<%= page_header("Edit routine", back: { path: routine_path(@routine), label: @routine.name }) %>
+<section class="card"><%= render "form", routine: @routine %></section>
 
-<%= pb_rails('title', props: {text: "Edit #{@routine.name}", tag: 'h1'}) %>
+<h2 class="section-title">Schedule</h2>
+<% @routine.active_days.each do |day| %>
+  <section class="card day-card">
+    <h3 class="card-title"><%= day_label(day) %></h3>
+    <ol class="plain-list">
+      <% @routine.scheduled_on(day).each do |item| %>
+        <li class="row">
+          <%= exercise_thumb(item.exercise) %>
+          <div class="row-main">
+            <strong><%= item.exercise.name %></strong>
+            <span class="muted"><%= prescription(item) %> · #<%= item.order %></span>
+          </div>
+          <%= link_to icon("pen"), edit_routine_exercise_path(item), class: "icon-btn", "aria-label": "Edit #{item.exercise.name}" %>
+          <%= button_to icon("trash"), routine_exercise_path(item), method: :delete, class: "icon-btn danger",
+                        "aria-label": "Remove #{item.exercise.name}",
+                        form: { class: "inline", data: { turbo_confirm: "Remove #{item.exercise.name} from #{day_label(day)}?" } } %>
+        </li>
+      <% end %>
+    </ol>
+  </section>
+<% end %>
 
-<%= render "form", routine: @routine %>
-
-<%= pb_rails('title', props: {text: "Exercises", tag: 'h2'}) %>
-<%= render "exercises_table", routine_exercises: @routine_exercises %>
-
-<h3>Add Exercise To Routine</h3>
-<%= render "routine_exercise_form" %>
-
-<div>
-  <%= link_to "Show this routine", @routine %> |
-  <%= link_to "Back to routines", routines_path %>
-</div>
+<h2 class="section-title">Add an exercise</h2>
+<%= render "routine_exercises/form", routine_exercise: @routine_exercise %>

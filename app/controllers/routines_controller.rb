@@ -2,11 +2,13 @@ class RoutinesController < ApplicationController
   before_action :set_routine, only: %i[show edit update destroy]
 
   def index
-    @routines = Routine.all
+    @routines = Routine.includes(:routine_exercises).order(Arel.sql("LOWER(name)"))
   end
 
   # GET /routines/1 or /routines/1.json
-  def show; end
+  def show
+    @today = Time.zone.today.strftime("%A").downcase
+  end
 
   # GET /routines/new
   def new

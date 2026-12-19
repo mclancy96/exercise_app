@@ -5,7 +5,7 @@ class ExercisesController < ApplicationController
 
   # GET /exercises or /exercises.json
   def index
-    @exercises = Exercise.all
+    @exercises = Exercise.order(Arel.sql("LOWER(name)"))
   end
 
   # GET /exercises/1 or /exercises/1.json
@@ -51,14 +51,18 @@ class ExercisesController < ApplicationController
 
   # DELETE /exercises/1 or /exercises/1.json
   def destroy
-    @exercise.destroy!
+    destroyed = @exercise.destroy
 
     respond_to do |format|
       format.html do
-        redirect_to exercises_path, notice: "Exercise was successfully destroyed.",
-                                    status: :see_other
+        if destroyed
+          redirect_to exercises_path, notice: "Exercise was successfully destroyed.", status: :see_other
+        else
+          redirect_to exercise_path(@exercise), alert: @exercise.errors.full_messages.to_sentence,
+                                                status: :see_other
+        end
       end
-      format.json { head :no_content }
+      format.json { destroyed ? head(:no_content) : head(:unprocessable_content) }
     end
   end
 

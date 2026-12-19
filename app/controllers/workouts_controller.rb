@@ -3,6 +3,7 @@ class WorkoutsController < ApplicationController
   Step = Struct.new(:routine_exercise, :exercise, :sets, :reps, :rep_unit, :label)
 
   before_action :set_routine
+  layout "workout"
 
   def show
     @day = current_day
@@ -19,6 +20,10 @@ class WorkoutsController < ApplicationController
 
     @current_exercise, @next_params = current_exercise_and_next_params(@current_round_exercises,
                                                                        step, idx)
+    @step = step
+    @idx = idx
+    @prev_params = previous_params(step, idx)
+    @total_steps, @done_steps = progress_counts(step, idx)
   end
 
   private
@@ -65,6 +70,20 @@ class WorkoutsController < ApplicationController
   def build_workout_entry(routine_exercise, label = nil)
     Step.new(routine_exercise, routine_exercise.exercise, routine_exercise.sets,
              routine_exercise.reps, routine_exercise.rep_unit, label)
+  end
+
+  def previous_params(step, idx)
+    return { step: step, idx: idx - 1 } if idx.positive?
+    return if step <= 1
+
+    { step: step - 1, idx: current_round_exercises_for_step(@routine_exercises, step - 1).size - 1 }
+  end
+
+  # How many turns the whole workout has, and how many come before this one.
+  def progress_counts(step, idx)
+    rounds = @routine_exercises.map { |re| re.sets.to_i }.max.to_i
+    sizes = (1..rounds).map { |round| current_round_exercises_for_step(@routine_exercises, round).size }
+    [sizes.sum, sizes.first(step - 1).sum + idx]
   end
 
   def redirect_workout_complete

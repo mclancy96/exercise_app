@@ -1,12 +1,4 @@
-<% content_for :title, "Editing routine exercise" %>
-
-<h1>Editing routine exercise</h1>
-
-<%= render "form", routine_exercise: @routine_exercise %>
-
-<br>
-
-<div>
-  <%= link_to "Show this routine exercise", @routine_exercise %> |
-  <%= link_to "Back to routine exercises", routine_exercises_path %>
-</div>
+<% content_for :title, "Edit #{@routine_exercise.exercise.name}" %>
+<%= page_header(@routine_exercise.exercise.name, subtitle: "In #{@routine_exercise.routine.name}",
+                back: { path: routine_path(@routine_exercise.routine), label: @routine_exercise.routine.name }) %>
+<%= render "routine_exercises/form", routine_exercise: @routine_exercise %>

@@ -1,9 +1,33 @@
-<% content_for :title, "Your account" %>
-<%= pb_rails("title", props: { text: "Your account", size: 3, margin_bottom: "xs" }) %>
-<%= pb_rails("body", props: { text: (current_user.admin? ? "Admin" : "Member"), color: "light", margin_bottom: "md" }) %>
-<%= form_with model: @user, url: account_path, method: :patch, class: "form-stack" do %>
-  <%= render "shared/errors", record: @user %>
-  <%= render "shared/account_fields", user: @user, password_required: false,
-             password_label: "New password (leave blank to keep)" %>
-  <%= pb_rails("button", props: { text: "Save", type: "submit" }) %>
-<% end %>
+<% content_for :title, "Me" %>
+<%= page_header(current_user.username, subtitle: current_user.admin? ? "Admin" : "Member") %>
+
+<section class="card">
+  <h2 class="card-title">Appearance</h2>
+  <div class="seg" data-controller="theme" role="group" aria-label="Appearance">
+    <% { "system" => "System", "light" => "Light", "dark" => "Dark" }.each do |value, label| %>
+      <button type="button" data-theme-target="option" data-theme="<%= value %>" data-action="theme#choose" aria-pressed="false"><%= label %></button>
+    <% end %>
+  </div>
+  <p class="muted small">Saved on this device. System follows your phone's setting.</p>
+</section>
+
+<section class="card">
+  <h2 class="card-title">Your account</h2>
+  <%= form_with model: @user, url: account_path, method: :patch, class: "form-stack" do %>
+    <%= render "shared/errors", record: @user %>
+    <%= render "shared/account_fields", user: @user, password_required: false,
+               password_label: "New password (leave blank to keep)" %>
+    <%= pb_rails("button", props: { text: "Save", type: "submit" }) %>
+  <% end %>
+</section>
+
+<section class="card list-card">
+  <% if admin? %>
+    <%= link_to admin_users_path, class: "row row-link" do %>
+      <%= icon("users") %><div class="row-main"><strong>Manage users</strong></div><%= icon("chevron-right", classname: "chev") %>
+    <% end %>
+  <% end %>
+  <%= button_to session_path, method: :delete, class: "row row-link row-button" do %>
+    <%= icon("right-from-bracket") %><div class="row-main"><strong>Sign out</strong></div>
+  <% end %>
+</section>

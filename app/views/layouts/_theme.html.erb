@@ -1,0 +1,14 @@
+<%# Light, dark or follow the phone. Runs before the stylesheet so there is no flash of the wrong theme. %>
+<meta name="color-scheme" content="light dark">
+<script>
+  (function () {
+    try {
+      var pref = localStorage.getItem("exercise.theme") || "system";
+      var mq = window.matchMedia("(prefers-color-scheme: dark)");
+      var root = document.documentElement;
+      function paint() { root.classList.toggle("dark", pref === "dark" || (pref === "system" && mq.matches)); root.dataset.theme = pref; }
+      paint();
+      mq.addEventListener && mq.addEventListener("change", function () { pref = localStorage.getItem("exercise.theme") || "system"; paint(); });
+    } catch (e) {}
+  })();
+</script>

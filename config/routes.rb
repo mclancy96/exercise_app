@@ -1,5 +1,5 @@
 Rails.application.routes.draw do
-  resources :routine_exercises
+  resources :routine_exercises, only: %i[create edit update destroy]
   resources :routines do
     member do
       get :workout, to: "workouts#show"
@@ -14,7 +14,8 @@ Rails.application.routes.draw do
   namespace :admin do
     resources :users, except: :show
   end
-  root "application#home"
+  get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
+  root "home#show"
 
   # Defines the root path route ("/")
   # root "posts#index"

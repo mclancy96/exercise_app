@@ -45,9 +45,10 @@ RSpec.describe "Workouts", type: :request do
     add(lunge, order: 1, sets: 1, per_side: true)
     travel_to(wednesday) do
       get workout_routine_path(routine)
-      expect(response.body).to include("Lunge (Right)")
+      expect(response.body).to include("Lunge").and include("Right")
+      expect(response.body).not_to include("Left")
       get workout_routine_path(routine, step: 1, idx: 1)
-      expect(response.body).to include("Lunge (Left)")
+      expect(response.body).to include("Lunge").and include("Left")
     end
   end
 

@@ -11,7 +11,7 @@ RSpec.describe "Exercises, routines and their schedule", type: :request do
   it "shows the home page" do
     get root_path
     expect(response).to have_http_status(:ok)
-    expect(response.body).to include("Exercises", "Routines")
+    expect(response.body).to include("Today", "Routines", "Exercises")
   end
 
   it "creates, edits and deletes an exercise" do

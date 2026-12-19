@@ -66,7 +66,9 @@ export default class extends Controller {
       if (remaining <= 0) {
         window.clearInterval(this.intervalId);
         this.playSound(this.doneAudio);
+        navigator.vibrate?.([200, 100, 200]);
         this.displayTarget.textContent = "0:00";
+        this.element.classList.add("done");
         return;
       }
 

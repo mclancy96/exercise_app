@@ -1,36 +1,54 @@
-<div class="workout">
-  <%= pb_rails('title', props: {tag: 'h2'}) do %>
-    <%= @routine.name %> — <%= @day.titleize %> — Round <%= params[:step] || 1 %>
-  <% end %>
+<% content_for :title, @routine.name %>
+<% entry = @current_exercise %>
+<% timed = entry.rep_unit.to_s.casecmp?("seconds") %>
+<div class="wk" data-controller="wake-lock">
+  <header class="wk-top">
+    <%= link_to routines_path, class: "wk-quit", data: { turbo_confirm: "Quit this workout?" } do %><%= icon("xmark") %> Quit<% end %>
+    <div class="wk-meta">
+      <strong><%= @routine.name %></strong>
+      <span class="muted"><%= @day.titleize %> · Round <%= @step %></span>
+    </div>
+    <span class="wk-count"><%= @done_steps + 1 %> / <%= @total_steps %></span>
+  </header>
+  <div class="wk-progress" role="progressbar" aria-valuemin="0" aria-valuemax="<%= @total_steps %>" aria-valuenow="<%= @done_steps %>">
+    <span style="width: <%= (@done_steps * 100.0 / [ @total_steps, 1 ].max).round(1) %>%"></span>
+  </div>
 
-  <%= pb_rails('card') do%>
-    <%= pb_rails('title', props: {tag: 'h3'}) do %>
-      <%= @current_exercise.exercise.name %><%= " #{@current_exercise.label}" if @current_exercise.label.present? %>
+  <main class="wk-main">
+    <h1><%= entry.exercise.name %><% if entry.label.present? %> <span class="wk-side"><%= entry.label.delete("()") %></span><% end %></h1>
+
+    <% if (url = exercise_image_url(entry.exercise)) %>
+      <%= image_tag url, alt: "", class: "wk-img", referrerpolicy: "no-referrer" %>
     <% end %>
 
-    <% if @current_exercise.rep_unit&.downcase == "seconds" %>
-      <div
-        class="workout-timer"
-        data-controller="workout-timer"
-        data-duration="<%= @current_exercise.reps %>"
-        data-countdown-start-url="<%= asset_path('countdown-start.wav') %>"
-        data-timer-done-url="<%= asset_path('timer-done.wav') %>"
-      >
-        <h2><strong>Timer:</strong> <span data-workout-timer-target="display">Ready to start</span></h2>
-        <%= pb_rails('button', props: {variant: "secondary", text: 'Start timer', type: "button", data: {workout_timer_target: "startButton", action: "click->workout-timer#startTimer"}}) %>
+    <div class="wk-dose">
+      <div><span class="wk-big"><%= entry.reps %></span><span class="wk-unit"><%= entry.rep_unit %></span></div>
+      <div class="wk-sets muted">Set <%= @step %> of <%= entry.sets %></div>
+    </div>
+
+    <% if timed %>
+      <div class="wk-timer"
+           data-controller="workout-timer"
+           data-duration="<%= entry.reps %>"
+           data-countdown-start-url="<%= asset_path('countdown-start.wav') %>"
+           data-timer-done-url="<%= asset_path('timer-done.wav') %>">
+        <div class="wk-clock" data-workout-timer-target="display" aria-live="polite">Ready</div>
+        <button type="button" class="btn btn-primary btn-lg" data-workout-timer-target="startButton"
+                data-action="click->workout-timer#startTimer">Start timer</button>
       </div>
     <% end %>
 
-    <% if @current_exercise.exercise.url %>
-      <img src=<%= @current_exercise.exercise.url %> alt="" srcset="">
+    <% if entry.exercise.description.present? %>
+      <details class="wk-notes"><summary>How to</summary><p><%= entry.exercise.description %></p></details>
     <% end %>
-    <p><strong>Sets:</strong> <%= @current_exercise.sets %></p>
-    <p><strong>Reps:</strong> <%= @current_exercise.reps %> <%= @current_exercise.rep_unit %></p>
-    <p><strong>Description:</strong> <%= @current_exercise.exercise.description %> </p>
-  <% end %>
+  </main>
 
-  <div class="workout-actions">
-    <%= pb_rails('button', props: {link: routines_path, text: 'Cancel', variant: 'danger'}) %>
-    <%= pb_rails('button', props: {link: workout_routine_path(@routine, @next_params), text: 'Next'}) %>
-  </div>
+  <footer class="wk-actions">
+    <% if @prev_params %>
+      <%= link_to workout_routine_path(@routine, @prev_params), class: "btn btn-ghost btn-lg" do %><%= icon("chevron-left") %> Back<% end %>
+    <% else %>
+      <span></span>
+    <% end %>
+    <%= link_to workout_routine_path(@routine, @next_params), class: "btn btn-primary btn-lg wk-next" do %>Next <%= icon("chevron-right") %><% end %>
+  </footer>
 </div>

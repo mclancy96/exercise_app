@@ -1,6 +1,6 @@
 <%= pb_form_with(model: exercise, local: true) do |form| %>
   <% if exercise.errors.any? %>
-    <div style="color: red">
+    <div class="form-error">
       <h2><%= pluralize(exercise.errors.count, "error") %> prohibited this exercise from being saved:</h2>
 
       <ul>

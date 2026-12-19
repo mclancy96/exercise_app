@@ -1,15 +1,22 @@
-
 <% content_for :title, "Exercises" %>
+<%= page_header("Exercises", subtitle: pluralize(@exercises.size, "exercise")) do %>
+  <% if admin? %><%= link_to new_exercise_path, class: "btn btn-primary" do %><%= icon("plus") %> New<% end %><% end %>
+<% end %>
 
-<h1>Exercises</h1>
-
-<div id="exercises">
-  <% @exercises.each do |exercise| %>
-    <%= render exercise %>
-    <p>
-      <%= link_to "Show this exercise", exercise %>
-    </p>
-  <% end %>
+<div data-controller="filter">
+  <input type="search" class="search" placeholder="Search exercises" aria-label="Search exercises"
+         data-filter-target="input" data-action="input->filter#apply" autocomplete="off">
+  <section class="card list-card" id="exercises">
+    <% @exercises.each do |exercise| %>
+      <%= link_to exercise_path(exercise), class: "row row-link", data: { filter_target: "item", text: exercise.name.to_s.downcase } do %>
+        <%= exercise_thumb(exercise) %>
+        <div class="row-main">
+          <strong><%= exercise.name %></strong>
+          <% if exercise.description.present? %><span class="muted clamp"><%= exercise.description %></span><% end %>
+        </div>
+        <%= icon("chevron-right", classname: "chev") %>
+      <% end %>
+    <% end %>
+    <p class="muted empty-note" data-filter-target="none" hidden>No exercises match.</p>
+  </section>
 </div>
-
-<% if admin? %><%= link_to "New exercise", new_exercise_path %><% end %>

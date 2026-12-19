@@ -1,0 +1,10 @@
+<header class="page-head">
+  <% if back %><%= link_to back[:path], class: "back-link" do %><%= icon("chevron-left") %> <%= back[:label] %><% end %><% end %>
+  <div class="page-head-row">
+    <div class="page-head-text">
+      <h1><%= title %></h1>
+      <% if subtitle.present? %><p class="muted"><%= subtitle %></p><% end %>
+    </div>
+    <% if actions %><div class="page-head-actions"><%= capture(&actions) %></div><% end %>
+  </div>
+</header>

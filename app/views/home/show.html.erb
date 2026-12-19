@@ -1,0 +1,53 @@
+<% content_for :title, "Today" %>
+<header class="page-head">
+  <p class="eyebrow"><%= @today.strftime("%A, %B %-d") %></p>
+  <h1>Today</h1>
+</header>
+
+<% if @todays.any? %>
+  <% @todays.each do |routine, items| %>
+    <section class="card today-card">
+      <div class="today-top">
+        <div>
+          <h2><%= routine.name %></h2>
+          <p class="muted"><%= pluralize(items.size, "exercise") %> · <%= pluralize(items.sum { |i| i.sets.to_i }, "set") %></p>
+        </div>
+        <%= link_to workout_routine_path(routine), class: "btn btn-primary btn-lg" do %><%= icon("play") %> Start<% end %>
+      </div>
+      <ol class="today-list">
+        <% items.each do |item| %>
+          <li class="row">
+            <%= exercise_thumb(item.exercise) %>
+            <div class="row-main">
+              <strong><%= item.exercise.name %></strong>
+              <span class="muted"><%= prescription(item) %></span>
+            </div>
+          </li>
+        <% end %>
+      </ol>
+    </section>
+  <% end %>
+<% else %>
+  <section class="card rest-card">
+    <div class="rest-icon"><%= icon("couch") %></div>
+    <h2>Nothing scheduled today</h2>
+    <% if @next_day %>
+      <p class="muted">Next up: <strong><%= day_label(@next_day[:day]) %></strong> — <%= @next_day[:routines].to_sentence %>.</p>
+    <% else %>
+      <p class="muted">Add exercises to a routine and pick the days to do them.</p>
+    <% end %>
+    <%= link_to "Go to routines", routines_path, class: "btn btn-ghost" %>
+  </section>
+<% end %>
+
+<section class="card">
+  <h3 class="card-title">This week</h3>
+  <div class="week">
+    <% Routine::DAYS.each do |day| %>
+      <div class="week-day <%= 'is-today' if day == @day %> <%= 'has-work' if @counts[day].to_i.positive? %>">
+        <span class="week-name"><%= day_label(day, short: true) %></span>
+        <span class="week-dot"><%= @counts[day].to_i.positive? ? @counts[day] : "" %></span>
+      </div>
+    <% end %>
+  </div>
+</section>

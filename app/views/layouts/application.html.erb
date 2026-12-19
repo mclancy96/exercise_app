@@ -1,29 +1,27 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <title><%= content_for(:title) || "Exercise App" %></title>
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="mobile-web-app-capable" content="yes">
-    <%= csrf_meta_tags %>
-    <%= csp_meta_tag %>
-
-    <%= yield :head %>
-
-    <link rel="icon" href="/icon.png" type="image/png">
-    <link rel="icon" href="/icon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/icon.png">
-
-    <%= stylesheet_link_tag 'playbook', "data-turbo-track": "reload" %>
-    <%= stylesheet_link_tag 'application', "data-turbo-track": "reload" %>
-    <%= javascript_importmap_tags %>
-  </head>
-
+<html lang="en">
+  <head><%= render "layouts/head" %></head>
   <body>
-    <%= render 'layouts/nav' %>
-    <%= render 'layouts/flash' %>
-    <%= pb_rails('card', props: {'padding': 'sm'}) do %>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <%= link_to root_path, class: "brand" do %><%= image_tag "/icon.svg", alt: "", class: "brand-logo", width: 28, height: 28 %><span>Exercise</span><% end %>
+        <nav class="topnav" aria-label="Main">
+          <%= link_to root_path, class: ["topnav-link", ("active" if nav_link_active?(:today))] do %><%= icon("calendar-day") %> Today<% end %>
+          <%= link_to routines_path, class: ["topnav-link", ("active" if nav_link_active?(:routines))] do %><%= icon("list-check") %> Routines<% end %>
+          <%= link_to exercises_path, class: ["topnav-link", ("active" if nav_link_active?(:exercises))] do %><%= icon("dumbbell") %> Exercises<% end %>
+          <%= link_to account_path, class: ["topnav-link", ("active" if nav_link_active?(:me))] do %><%= icon("user") %> <%= current_user&.username %><% end %>
+        </nav>
+      </div>
+    </header>
+    <main class="page">
+      <%= render "layouts/flash" %>
       <%= yield %>
-    <% end %>
+    </main>
+    <nav class="tabbar" aria-label="Main">
+      <%= link_to root_path, class: ["tab", ("active" if nav_link_active?(:today))] do %><%= icon("calendar-day") %><span>Today</span><% end %>
+      <%= link_to routines_path, class: ["tab", ("active" if nav_link_active?(:routines))] do %><%= icon("list-check") %><span>Routines</span><% end %>
+      <%= link_to exercises_path, class: ["tab", ("active" if nav_link_active?(:exercises))] do %><%= icon("dumbbell") %><span>Exercises</span><% end %>
+      <%= link_to account_path, class: ["tab", ("active" if nav_link_active?(:me))] do %><%= icon("user") %><span>Me</span><% end %>
+    </nav>
   </body>
 </html>

@@ -1,9 +1,34 @@
+<% content_for :title, @exercise.name %>
+<%= page_header(@exercise.name, back: { path: exercises_path, label: "Exercises" }) do %>
+  <% if admin? %><%= link_to edit_exercise_path(@exercise), class: "btn btn-ghost" do %><%= icon("pen") %> Edit<% end %><% end %>
+<% end %>
 
-<%= render @exercise %>
+<section class="card">
+  <% if (url = exercise_image_url(@exercise)) %>
+    <%= image_tag url, alt: @exercise.name, class: "hero-img", referrerpolicy: "no-referrer" %>
+  <% end %>
+  <% if @exercise.description.present? %><p><%= @exercise.description %></p><% else %><p class="muted">No description yet.</p><% end %>
+</section>
 
-<div>
-  <% if admin? %><%= link_to "Edit this exercise", edit_exercise_path(@exercise) %> |<% end %>
-  <%= link_to "Back to exercises", exercises_path %>
+<% routines = @exercise.routine_exercises.includes(:routine).group_by(&:routine) %>
+<% if routines.any? %>
+  <h2 class="section-title">In your routines</h2>
+  <section class="card list-card">
+    <% routines.each do |routine, items| %>
+      <%= link_to routine_path(routine), class: "row row-link" do %>
+        <div class="row-main">
+          <strong><%= routine.name %></strong>
+          <span class="muted"><%= items.map { |i| "#{day_label(i.day_of_week, short: true)} #{prescription(i)}" }.join(" · ") %></span>
+        </div>
+        <%= icon("chevron-right", classname: "chev") %>
+      <% end %>
+    <% end %>
+  </section>
+<% end %>
 
-  <% if admin? %><%= button_to "Destroy this exercise", @exercise, method: :delete %><% end %>
-</div>
+<% if admin? %>
+  <div class="danger-zone">
+    <%= button_to "Delete this exercise", exercise_path(@exercise), method: :delete, class: "btn btn-danger btn-sm",
+                  form: { data: { turbo_confirm: "Delete #{@exercise.name}?" } } %>
+  </div>
+<% end %>

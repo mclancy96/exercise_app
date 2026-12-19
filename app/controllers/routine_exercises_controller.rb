@@ -1,15 +1,5 @@
 class RoutineExercisesController < ApplicationController
-  before_action :set_routine_exercise, only: %i[show edit update destroy]
-
-  def index
-    @routine_exercises = RoutineExercise.all
-  end
-
-  def show; end
-
-  def new
-    @routine_exercise = RoutineExercise.new
-  end
+  before_action :set_routine_exercise, only: %i[edit update destroy]
 
   def edit; end
 
@@ -20,7 +10,8 @@ class RoutineExercisesController < ApplicationController
       redirect_to edit_routine_path(@routine_exercise.routine),
                   notice: "Routine exercise was successfully created."
     else
-      redirect_to edit_routine_path(@routine_exercise.routine), status: :unprocessable_entity
+      redirect_to edit_routine_path(@routine_exercise.routine),
+                  alert: @routine_exercise.errors.full_messages.to_sentence
     end
   end
 
@@ -29,7 +20,7 @@ class RoutineExercisesController < ApplicationController
       redirect_to routine_path(@routine_exercise.routine),
                   notice: "Routine exercise was successfully updated.", status: :see_other
     else
-      render :edit, status: :unprocessable_entity
+      render :edit, status: :unprocessable_content
     end
   end
 
