@@ -9,6 +9,6 @@ class ApplicationController < ActionController::Base
   private
 
   def set_date
-    @date = Time.use_zone("America/New_York") { Date.current.strftime("%A") }
+    @date = Time.zone.today.strftime("%A")
   end
 end

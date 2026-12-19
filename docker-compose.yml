@@ -1,23 +1,14 @@
+# Exercise App. Pulls the published image; nothing is built on the NAS.
+# See "Running on the NAS" in README.md. Your database lives in the folder on the left of the volume line.
 services:
-  web:
-    build:
-      context: .
-      args:
-        SECRET_KEY_BASE: ${SECRET_KEY_BASE:-changeme}
+  exercise_app:
+    image: mclancy96/exercise_app:latest
+    container_name: exercise_app
     ports:
+      # host port (left) : container port (right). Change the left number if 3000 is taken.
       - "3000:3000"
     environment:
-      RAILS_ENV: production
-      SECRET_KEY_BASE: ${SECRET_KEY_BASE:-changeme}
-      DATABASE_PATH: /rails/storage/production.sqlite3
-      CACHE_DATABASE_PATH: /rails/storage/production.sqlite3
-      CABLE_DATABASE_PATH: /rails/storage/production.sqlite3
-      RAILS_ASSUME_SSL: "false"
-      RAILS_FORCE_SSL: "false"
-      PORT: 3000
+      TIME_ZONE: "America/New_York"
     volumes:
-      - rails_storage:/rails/storage
+      - /volume2/docker/exercise_app:/rails/storage
     restart: unless-stopped
-
-volumes:
-  rails_storage:

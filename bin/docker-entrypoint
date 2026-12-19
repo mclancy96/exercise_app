@@ -1,5 +1,19 @@
 #!/bin/sh
 set -e
 
+# Keep a generated secret in the storage folder when SECRET_KEY_BASE isn't set, so sessions survive restarts
+# and the image never contains a key.
+if [ -z "$SECRET_KEY_BASE" ]; then
+  key_file="${SECRET_KEY_FILE:-/rails/storage/secret_key_base}"
+  if [ ! -s "$key_file" ]; then
+    mkdir -p "$(dirname "$key_file")"
+    ruby -rsecurerandom -e 'print SecureRandom.hex(64)' > "$key_file"
+    chmod 600 "$key_file"
+  fi
+  SECRET_KEY_BASE="$(cat "$key_file")"
+  export SECRET_KEY_BASE
+fi
+
+# Creates the database on first start and applies any new migrations on later ones. It never drops data.
 bundle exec rails db:prepare
 exec "$@"

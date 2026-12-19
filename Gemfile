@@ -9,9 +9,6 @@ gem "puma", ">= 5.0"
 gem "rails", "~> 8.0.0"
 gem "sassc-rails"
 
-group :production do
-  gem "pg"
-end
 gem "stimulus-rails"
 gem "turbo-rails"
 gem "view_component"
@@ -26,6 +23,7 @@ gem "bootsnap", require: false
 gem "sqlite3", ">= 2.1"
 
 group :development, :test do
+  gem "rspec-rails"
   gem "brakeman", require: false
   gem "debug", platforms: %i[mri windows], require: "debug/prelude"
   gem "rubocop-rails", require: false

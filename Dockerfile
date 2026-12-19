@@ -1,11 +1,9 @@
 FROM ruby:3.3.6-slim
 
-ARG SECRET_KEY_BASE=changeme
-
 ENV RAILS_ENV=production \
     BUNDLE_JOBS=4 \
     BUNDLE_RETRY=3 \
-    SECRET_KEY_BASE=$SECRET_KEY_BASE
+    BUNDLE_WITHOUT="development:test"
 
 WORKDIR /rails
 
@@ -18,11 +16,18 @@ RUN apt-get update -qq && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 COPY Gemfile Gemfile.lock ./
-RUN bundle install
+RUN bundle install && rm -rf ~/.bundle/cache /usr/local/bundle/cache
 
 COPY . .
 
-RUN bundle exec rails assets:precompile
+# Assets need *a* secret to compile; this throwaway value is used only for that one command and is never
+# stored in the image. The running container gets its own key (see bin/docker-entrypoint).
+RUN SECRET_KEY_BASE_DUMMY=1 bundle exec rails assets:precompile
+
+# Run as an unprivileged user; /rails/storage is where the database and secret key live.
+RUN useradd --create-home --uid 1000 rails && mkdir -p /rails/storage /rails/tmp /rails/log \
+    && chown -R rails:rails /rails/storage /rails/tmp /rails/log
+USER 1000:1000
 
 EXPOSE 3000
 

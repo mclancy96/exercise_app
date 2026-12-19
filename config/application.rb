@@ -41,5 +41,8 @@ module ExerciseApp
 
     # Don't generate system test files.
     config.generators.system_tests = nil
+
+    # What counts as "today" on the workout screen. Set TIME_ZONE to change it.
+    config.time_zone = ENV.fetch("TIME_ZONE", "America/New_York")
   end
 end

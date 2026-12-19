@@ -26,8 +26,8 @@ class RoutineExercisesController < ApplicationController
 
   def update
     if @routine_exercise.update(routine_exercise_params)
-      redirect_to routine_path(@routine_exercise.routine), notice: "Routine exercise was successfully updated.",
-                                                           status: :see_other
+      redirect_to routine_path(@routine_exercise.routine),
+                  notice: "Routine exercise was successfully updated.", status: :see_other
     else
       render :edit, status: :unprocessable_entity
     end

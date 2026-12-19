@@ -1,6 +1,7 @@
-require "ostruct"
-
 class WorkoutsController < ApplicationController
+  # One turn in the workout: an exercise, or one side of a per-side exercise.
+  Step = Struct.new(:routine_exercise, :exercise, :sets, :reps, :rep_unit, :label)
+
   before_action :set_routine
 
   def show
@@ -27,7 +28,7 @@ class WorkoutsController < ApplicationController
   end
 
   def current_day
-    Time.use_zone("America/New_York") { Date.current.strftime("%A") }.downcase
+    Time.zone.today.strftime("%A").downcase
   end
 
   def routine_exercises_for_day(day)
@@ -62,14 +63,8 @@ class WorkoutsController < ApplicationController
   end
 
   def build_workout_entry(routine_exercise, label = nil)
-    OpenStruct.new(
-      routine_exercise: routine_exercise,
-      exercise: routine_exercise.exercise,
-      sets: routine_exercise.sets,
-      reps: routine_exercise.reps,
-      rep_unit: routine_exercise.rep_unit,
-      label: label
-    )
+    Step.new(routine_exercise, routine_exercise.exercise, routine_exercise.sets,
+             routine_exercise.reps, routine_exercise.rep_unit, label)
   end
 
   def redirect_workout_complete

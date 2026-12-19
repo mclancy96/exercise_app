@@ -6,6 +6,7 @@ Rails.application.routes.draw do
     end
   end
   resources :exercises
+  get "up" => "rails/health#show", as: :rails_health_check
   root "application#home"
 
   # Defines the root path route ("/")

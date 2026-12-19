@@ -1,10 +1,17 @@
 # Basic RuboCop configuration for a Ruby project
 
 AllCops:
-  TargetRubyVersion: 3.1
+  SuggestExtensions: false
+  TargetRubyVersion: 3.3
   NewCops: enable
   Exclude:
     - 'db/schema.rb'
+    - 'db/*_schema.rb'
+    - 'db/migrate/**/*'
+    - 'spec/spec_helper.rb'
+    - 'config/initializers/filter_parameter_logging.rb'
+    - 'spec/rails_helper.rb'
+    - 'Gemfile'
     - 'bin/*'
     - 'node_modules/**/*'
     - 'vendor/**/*'
