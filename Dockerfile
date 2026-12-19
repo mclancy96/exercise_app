@@ -1,4 +1,4 @@
-FROM ruby:3.3.6-slim
+FROM ruby:3.3-slim
 
 ENV RAILS_ENV=production \
     BUNDLE_JOBS=4 \
