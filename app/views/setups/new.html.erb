@@ -1,0 +1,8 @@
+<% content_for :title, "Set up" %>
+<%= pb_rails("title", props: { text: "Create the admin account", size: 3, margin_bottom: "xs" }) %>
+<%= pb_rails("body", props: { text: "This first account is the admin. Everything already in the app, like your exercises and routines, will belong to it.", color: "light", margin_bottom: "md" }) %>
+<%= form_with url: setup_path, class: "form-stack" do %>
+  <%= render "shared/errors", record: @user %>
+  <%= render "shared/account_fields", user: @user %>
+  <%= pb_rails("button", props: { text: "Create account", type: "submit", full_width: true }) %>
+<% end %>

@@ -1,0 +1,10 @@
+<% content_for :title, "Sign in" %>
+<%= pb_rails("title", props: { text: "Sign in", size: 3, margin_bottom: "md" }) %>
+<%= form_with url: session_path, class: "form-stack" do %>
+  <%= pb_rails("text_input", props: { label: "Username or email", name: "login", value: @login, required: true, input_options: { autocomplete: "username", autocapitalize: "none", autofocus: true } }) %>
+  <%= pb_rails("text_input", props: { label: "Password", name: "password", type: "password", required: true, input_options: { autocomplete: "current-password" } }) %>
+  <%= pb_rails("button", props: { text: "Sign in", type: "submit", full_width: true }) %>
+<% end %>
+<div class="auth-links">
+  <%= link_to "Forgot your password?", new_password_path %>
+</div>

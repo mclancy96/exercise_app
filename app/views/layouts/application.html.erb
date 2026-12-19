@@ -21,6 +21,7 @@
 
   <body>
     <%= render 'layouts/nav' %>
+    <%= render 'layouts/flash' %>
     <%= pb_rails('card', props: {'padding': 'sm'}) do %>
       <%= yield %>
     <% end %>

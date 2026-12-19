@@ -1,0 +1,4 @@
+<p>Hi <%= @user.username %>,</p>
+<p>Someone (hopefully you) asked to reset your Exercise App password.</p>
+<p><a href="<%= @url %>">Choose a new password</a></p>
+<p>This link expires in <%= distance_of_time_in_words(0, @user.password_reset_token_expires_in) %>. If you didn't ask for this, you can ignore this email.</p>

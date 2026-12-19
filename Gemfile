@@ -1,6 +1,7 @@
 source "https://rubygems.org"
 
 gem "erb_lint"
+gem "bcrypt", "~> 3.1"
 gem "importmap-rails"
 gem "jbuilder"
 gem "playbook_ui"

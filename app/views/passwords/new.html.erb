@@ -1,0 +1,8 @@
+<% content_for :title, "Forgot password" %>
+<%= pb_rails("title", props: { text: "Reset your password", size: 3, margin_bottom: "xs" }) %>
+<%= pb_rails("body", props: { text: "We'll email you a link to choose a new password. If email isn't set up on this server, ask an admin to reset it for you.", color: "light", margin_bottom: "md" }) %>
+<%= form_with url: passwords_path, class: "form-stack" do %>
+  <%= pb_rails("text_input", props: { label: "Email", name: "email", type: "email", required: true, input_options: { autocomplete: "email", autofocus: true } }) %>
+  <%= pb_rails("button", props: { text: "Email me a reset link", type: "submit", full_width: true }) %>
+<% end %>
+<div class="auth-links"><%= link_to "Back to sign in", new_session_path %></div>

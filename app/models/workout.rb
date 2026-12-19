@@ -1,4 +1,6 @@
 class Workout < ApplicationRecord
+  include Auditable
+
   belongs_to :routine
   DAY_OF_WEEK = %i[sunday monday tuesday wednesday thursday friday saturday].freeze
 

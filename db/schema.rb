@@ -10,13 +10,17 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_08_02_133844) do
+ActiveRecord::Schema[8.0].define(version: 2026_12_19_120000) do
   create_table "exercises", force: :cascade do |t|
     t.string "name"
     t.string "description"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.string "url"
+    t.integer "created_by_id"
+    t.integer "updated_by_id"
+    t.index ["created_by_id"], name: "index_exercises_on_created_by_id"
+    t.index ["updated_by_id"], name: "index_exercises_on_updated_by_id"
   end
 
   create_table "routine_exercises", force: :cascade do |t|
@@ -30,15 +34,45 @@ ActiveRecord::Schema[8.0].define(version: 2026_08_02_133844) do
     t.integer "reps"
     t.string "rep_unit"
     t.boolean "per_side", default: false, null: false
+    t.integer "created_by_id"
+    t.integer "updated_by_id"
+    t.index ["created_by_id"], name: "index_routine_exercises_on_created_by_id"
     t.index ["exercise_id"], name: "index_routine_exercises_on_exercise_id"
     t.index ["routine_id", "exercise_id", "day_of_week"], name: "index_routine_ex_on_routine_exercise_day", unique: true
     t.index ["routine_id"], name: "index_routine_exercises_on_routine_id"
+    t.index ["updated_by_id"], name: "index_routine_exercises_on_updated_by_id"
   end
 
   create_table "routines", force: :cascade do |t|
     t.string "name"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "created_by_id"
+    t.integer "updated_by_id"
+    t.index ["created_by_id"], name: "index_routines_on_created_by_id"
+    t.index ["updated_by_id"], name: "index_routines_on_updated_by_id"
+  end
+
+  create_table "sessions", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.string "ip_address"
+    t.string "user_agent"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id"], name: "index_sessions_on_user_id"
+  end
+
+  create_table "users", force: :cascade do |t|
+    t.string "username", null: false
+    t.string "email", null: false
+    t.string "password_digest"
+    t.boolean "admin", default: false, null: false
+    t.integer "created_by_id"
+    t.integer "updated_by_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["email"], name: "index_users_on_email", unique: true
+    t.index ["username"], name: "index_users_on_username", unique: true
   end
 
   create_table "workouts", force: :cascade do |t|
@@ -48,10 +82,15 @@ ActiveRecord::Schema[8.0].define(version: 2026_08_02_133844) do
     t.datetime "end_time"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "created_by_id"
+    t.integer "updated_by_id"
+    t.index ["created_by_id"], name: "index_workouts_on_created_by_id"
     t.index ["routine_id"], name: "index_workouts_on_routine_id"
+    t.index ["updated_by_id"], name: "index_workouts_on_updated_by_id"
   end
 
   add_foreign_key "routine_exercises", "exercises"
   add_foreign_key "routine_exercises", "routines"
+  add_foreign_key "sessions", "users"
   add_foreign_key "workouts", "routines"
 end

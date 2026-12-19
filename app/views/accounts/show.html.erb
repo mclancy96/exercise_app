@@ -1,0 +1,9 @@
+<% content_for :title, "Your account" %>
+<%= pb_rails("title", props: { text: "Your account", size: 3, margin_bottom: "xs" }) %>
+<%= pb_rails("body", props: { text: (current_user.admin? ? "Admin" : "Member"), color: "light", margin_bottom: "md" }) %>
+<%= form_with model: @user, url: account_path, method: :patch, class: "form-stack" do %>
+  <%= render "shared/errors", record: @user %>
+  <%= render "shared/account_fields", user: @user, password_required: false,
+             password_label: "New password (leave blank to keep)" %>
+  <%= pb_rails("button", props: { text: "Save", type: "submit" }) %>
+<% end %>

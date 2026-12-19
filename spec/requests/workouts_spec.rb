@@ -3,6 +3,8 @@ require "rails_helper"
 RSpec.describe "Workouts", type: :request do
   include ActiveSupport::Testing::TimeHelpers
 
+  before { sign_in(make_user(username: "pat")) }
+
   let(:routine) { Routine.create!(name: "Full Body") }
   let(:squat) { Exercise.create!(name: "Squat", description: "Legs") }
   let(:plank) { Exercise.create!(name: "Plank") }

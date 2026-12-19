@@ -1,4 +1,3 @@
-<p style="color: green"><%= notice %></p>
 
 <% content_for :title, "Exercises" %>
 
@@ -13,4 +12,4 @@
   <% end %>
 </div>
 
-<%= link_to "New exercise", new_exercise_path %>
+<% if admin? %><%= link_to "New exercise", new_exercise_path %><% end %>

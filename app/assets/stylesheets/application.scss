@@ -1,0 +1,14 @@
+
+// Sign-in, setup and password screens.
+.form-stack > * + * { margin-top: 16px; }
+.auth-page { min-height: 100vh; background: linear-gradient(160deg, #0a0527 0%, #1c1060 55%, #0056cf 140%); }
+.auth-main { max-width: 420px; margin: 0 auto; padding: 48px 16px; }
+.auth-brand { color: #fff; font-weight: 800; font-size: 22px; display: flex; flex-direction: column; gap: 12px; align-items: center; margin-bottom: 24px; }
+.auth-logo { border-radius: 15px; box-shadow: 0 8px 24px rgba(0, 0, 0, .35); }
+.auth-links { margin-top: 16px; text-align: center; font-size: 14px; font-weight: 600; }
+.nav-user { display: flex; gap: 8px; align-items: center; font-size: 14px; }
+.nav-signout { background: none; border: 0; padding: 0; color: #fff; font: inherit; text-decoration: underline; cursor: pointer; }
+.user-row { display: flex; gap: 8px; align-items: center; padding: 10px 0; border-bottom: 1px solid rgba(0, 0, 0, .08); }
+.user-row a { flex: 1; text-decoration: none; }
+.user-row span { opacity: .65; margin-left: 6px; font-size: 14px; }
+.auth-card input, .form-stack input { box-sizing: border-box; max-width: 100%; }

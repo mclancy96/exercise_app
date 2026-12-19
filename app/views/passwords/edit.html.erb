@@ -1,0 +1,7 @@
+<% content_for :title, "New password" %>
+<%= pb_rails("title", props: { text: "Choose a new password", size: 3, margin_bottom: "md" }) %>
+<%= form_with url: password_path(params[:token]), method: :put, class: "form-stack" do %>
+  <%= pb_rails("text_input", props: { label: "New password (8+ characters)", name: "password", type: "password", required: true, input_options: { autocomplete: "new-password", autofocus: true } }) %>
+  <%= pb_rails("text_input", props: { label: "Confirm new password", name: "password_confirmation", type: "password", required: true, input_options: { autocomplete: "new-password" } }) %>
+  <%= pb_rails("button", props: { text: "Save password", type: "submit", full_width: true }) %>
+<% end %>

@@ -1,0 +1,16 @@
+<% content_for :title, "Users" %>
+<%= pb_rails("flex", props: { justify: "between", vertical: "center", margin_bottom: "sm" }) do %>
+  <%= pb_rails("title", props: { text: "Users", size: 3 }) %>
+  <%= pb_rails("button", props: { text: "Add user", link: new_admin_user_path, size: "sm" }) %>
+<% end %>
+<%= pb_rails("card") do %>
+  <% @users.each do |user| %>
+    <div class="user-row">
+      <%= link_to edit_admin_user_path(user) do %>
+        <strong><%= user.username %></strong> <span><%= user.email %></span>
+      <% end %>
+      <% if user.admin? %><%= pb_rails("pill", props: { text: "admin", variant: "primary", size: "sm" }) %><% end %>
+      <% if user == current_user %><%= pb_rails("pill", props: { text: "you", variant: "neutral", size: "sm" }) %><% end %>
+    </div>
+  <% end %>
+<% end %>

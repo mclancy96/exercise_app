@@ -1,0 +1,2 @@
+<% if notice.present? %><%= pb_rails("body", props: { text: notice, status: "positive", margin_bottom: "sm" }) %><% end %>
+<% if alert.present? %><%= pb_rails("body", props: { text: alert, status: "negative", margin_bottom: "sm" }) %><% end %>

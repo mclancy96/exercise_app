@@ -1,0 +1,9 @@
+<% content_for :title, "Edit user" %>
+<%= pb_rails("title", props: { text: @user.username, size: 3, margin_bottom: "md" }) %>
+<%= render "form", user: @user %>
+<% unless @user == current_user %>
+  <div class="mt-3">
+    <%= button_to "Delete user", admin_user_path(@user), method: :delete, class: "nav-signout",
+                  form: { data: { turbo_confirm: "Delete #{@user.username}? Anything they created stays." } } %>
+  </div>
+<% end %>

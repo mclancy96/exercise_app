@@ -1,0 +1,9 @@
+<%= form_with model: [:admin, user], class: "form-stack" do %>
+  <%= render "shared/errors", record: user %>
+  <%= render "shared/account_fields", user: user,
+             password_required: user.new_record?,
+             password_label: user.new_record? ? "Password (8+ characters)" : "New password (leave blank to keep)" %>
+  <input type="hidden" name="user[admin]" value="0">
+  <%= pb_rails("checkbox", props: { text: "Admin (can add and edit exercises and manage users)", name: "user[admin]", value: "1", checked: user.admin? }) %>
+  <%= pb_rails("button", props: { text: user.new_record? ? "Create user" : "Save", type: "submit" }) %>
+<% end %>

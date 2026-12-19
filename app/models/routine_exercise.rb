@@ -1,4 +1,6 @@
 class RoutineExercise < ApplicationRecord
+  include Auditable
+
   belongs_to :routine
   belongs_to :exercise
   validates :exercise_id, :day_of_week, :routine_id, :sets, :reps, :rep_unit, presence: true

@@ -1,6 +1,8 @@
 require "rails_helper"
 
 RSpec.describe "Exercises, routines and their schedule", type: :request do
+  before { sign_in(make_user(username: "boss", admin: true)) }
+
   it "answers the health check" do
     get "/up"
     expect(response).to have_http_status(:ok)

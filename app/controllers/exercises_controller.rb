@@ -1,4 +1,6 @@
 class ExercisesController < ApplicationController
+  # Everyone can see exercises; only an admin changes them.
+  before_action :require_admin, except: %i[index show]
   before_action :set_exercise, only: %i[show edit update destroy]
 
   # GET /exercises or /exercises.json
