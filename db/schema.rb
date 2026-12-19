@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_12_19_120000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_19_123000) do
   create_table "exercises", force: :cascade do |t|
     t.string "name"
     t.string "description"
@@ -84,7 +84,14 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_19_120000) do
     t.datetime "updated_at", null: false
     t.integer "created_by_id"
     t.integer "updated_by_id"
+    t.integer "step", default: 1, null: false
+    t.integer "idx", default: 0, null: false
+    t.integer "steps_total"
+    t.integer "steps_done", default: 0, null: false
+    t.integer "exercise_count"
+    t.integer "set_count"
     t.index ["created_by_id"], name: "index_workouts_on_created_by_id"
+    t.index ["end_time"], name: "index_workouts_on_end_time"
     t.index ["routine_id"], name: "index_workouts_on_routine_id"
     t.index ["updated_by_id"], name: "index_workouts_on_updated_by_id"
   end

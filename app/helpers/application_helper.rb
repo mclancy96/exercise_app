@@ -31,8 +31,8 @@ module ApplicationHelper
 
   def nav_link_active?(section)
     case section
-    when :today then controller_name == "home"
-    when :routines then %w[routines routine_exercises workouts].include?(controller_name)
+    when :today then %w[home workouts].include?(controller_name)
+    when :routines then %w[routines routine_exercises].include?(controller_name)
     when :exercises then controller_name == "exercises"
     when :me then %w[accounts users].include?(controller_name)
     end
@@ -68,6 +68,25 @@ module ApplicationHelper
 
   def page_header(title, subtitle: nil, back: nil, &actions)
     render "shared/page_header", title: title, subtitle: subtitle, back: back, actions: actions
+  end
+
+  # 2820 seconds -> "47 min", 5400 -> "1 h 30 min", 20 -> "<1 min"
+  def duration_label(seconds)
+    return "—" unless seconds
+
+    minutes = (seconds / 60.0).round
+    return "<1 min" if minutes.zero?
+
+    hours, mins = minutes.divmod(60)
+    hours.positive? ? ["#{hours} h", ("#{mins} min" if mins.positive?)].compact.join(" ") : "#{mins} min"
+  end
+
+  def week_heading(monday)
+    this = Time.zone.today.beginning_of_week
+    return "This week" if monday == this
+    return "Last week" if monday == this - 7
+
+    "#{monday.strftime('%b %-d')} – #{(monday + 6).strftime('%b %-d')}"
   end
 
   def pluralize_sets(count) = pluralize(count, "set")

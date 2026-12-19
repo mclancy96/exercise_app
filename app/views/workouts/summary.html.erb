@@ -1,0 +1,16 @@
+<% content_for :title, "Workout complete" %>
+<section class="card summary-card">
+  <div class="summary-badge"><%= icon("dumbbell") %></div>
+  <h1>Workout complete</h1>
+  <p class="muted"><%= @workout.routine.name %> · <%= @workout.end_time.in_time_zone.strftime("%A, %B %-d") %></p>
+  <div class="stats-card stats-wide summary-stats">
+    <div class="stat"><strong><%= duration_label(@workout.duration) %></strong><span>time</span></div>
+    <% if @workout.exercise_count %><div class="stat"><strong><%= @workout.exercise_count %></strong><span>exercises</span></div><% end %>
+    <% if @workout.set_count %><div class="stat"><strong><%= @workout.set_count %></strong><span>sets</span></div><% end %>
+    <div class="stat"><strong><%= @streak %></strong><span>day streak</span></div>
+  </div>
+  <div class="summary-actions">
+    <%= link_to "Done", root_path, class: "btn btn-primary btn-lg" %>
+    <%= link_to "History", workouts_path, class: "btn btn-ghost btn-lg" %>
+  </div>
+</section>

@@ -7,6 +7,9 @@ class HomeController < ApplicationController
     @todays = scheduled.select { |re| re.day_of_week == @day }.group_by(&:routine)
     @counts = RoutineExercise.group(:day_of_week).count
     @next_day = next_scheduled_day
+    @resumable = @todays.keys.to_h { |routine| [routine.id, Workout.resumable_for(routine, current_user)] }.compact
+    @streak = Workout.streak_for(current_user)
+    @week_count = Workout.this_week.count
   end
 
   private

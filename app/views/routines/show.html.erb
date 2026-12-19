@@ -18,7 +18,7 @@
     <div class="day-card-head">
       <h2><%= day_label(day) %><% if day == @today %> <span class="pill">Today</span><% end %></h2>
       <% if day == @today %>
-        <%= link_to workout_routine_path(@routine), class: "btn btn-primary btn-sm" do %><%= icon("play") %> Start<% end %>
+        <%= button_to routine_workouts_path(@routine), class: "btn btn-primary btn-sm", form_class: "inline-form" do %><%= icon("play") %> Start<% end %>
       <% end %>
     </div>
     <ol class="plain-list">

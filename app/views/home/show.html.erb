@@ -12,7 +12,8 @@
           <h2><%= routine.name %></h2>
           <p class="muted"><%= pluralize(items.size, "exercise") %> · <%= pluralize(items.sum { |i| i.sets.to_i }, "set") %></p>
         </div>
-        <%= link_to workout_routine_path(routine), class: "btn btn-primary btn-lg" do %><%= icon("play") %> Start<% end %>
+        <% resume = @resumable[routine.id] %>
+        <%= button_to routine_workouts_path(routine), class: "btn btn-primary btn-lg", form_class: "inline-form" do %><%= icon("play") %> <%= resume ? "Resume" : "Start" %><% end %>
       </div>
       <ol class="today-list">
         <% items.each do |item| %>
@@ -38,6 +39,12 @@
     <% end %>
     <%= link_to "Go to routines", routines_path, class: "btn btn-ghost" %>
   </section>
+<% end %>
+
+<%= link_to workouts_path, class: "card stats-card" do %>
+  <div class="stat"><strong><%= @streak %></strong><span>day streak</span></div>
+  <div class="stat"><strong><%= @week_count %></strong><span>this week</span></div>
+  <span class="stats-more">History <%= icon("chevron-right") %></span>
 <% end %>
 
 <section class="card">

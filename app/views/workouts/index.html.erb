@@ -1,0 +1,42 @@
+<% content_for :title, "History" %>
+<%= page_header "History", back: { path: root_path, label: "Today" } %>
+
+<section class="card stats-card stats-wide">
+  <div class="stat"><strong><%= @streak %></strong><span>day streak</span></div>
+  <div class="stat"><strong><%= @week_count %></strong><span>this week</span></div>
+  <div class="stat"><strong><%= duration_label(@week_seconds) %></strong><span>time this week</span></div>
+  <div class="stat"><strong><%= @total_count %></strong><span>all time</span></div>
+</section>
+
+<% if @by_week.empty? %>
+  <section class="card rest-card">
+    <div class="rest-icon"><%= icon("dumbbell") %></div>
+    <h2>No workouts yet</h2>
+    <p class="muted">Finish a workout from Today and it shows up here.</p>
+  </section>
+<% else %>
+  <% @by_week.each do |monday, workouts| %>
+    <section class="card history-week">
+      <h3 class="card-title"><%= week_heading(monday) %>
+        <span class="muted"><%= pluralize(workouts.size, "workout") %> · <%= duration_label(workouts.sum { |w| w.duration.to_f }) %></span>
+      </h3>
+      <ul class="plain-list">
+        <% workouts.each do |workout| %>
+          <li class="row history-row">
+            <div class="row-main">
+              <strong><%= workout.routine.name %></strong>
+              <span class="muted">
+                <%= workout.end_time.in_time_zone.strftime("%a %b %-d, %-l:%M %p") %> ·
+                <%= duration_label(workout.duration) %>
+                <% if workout.set_count %> · <%= pluralize(workout.set_count, "set") %><% end %>
+                <% if workout.created_by %> · <%= workout.created_by.username %><% end %>
+              </span>
+            </div>
+            <%= button_to "Remove", workout_path(workout), method: :delete, class: "btn btn-danger btn-sm",
+                          form: { data: { turbo_confirm: "Remove this workout from your history?" } } %>
+          </li>
+        <% end %>
+      </ul>
+    </section>
+  <% end %>
+<% end %>

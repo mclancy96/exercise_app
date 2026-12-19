@@ -25,7 +25,8 @@ RSpec.describe "Screens", type: :request do
       doc = Nokogiri::HTML(response.body)
       expect(doc.at_css(".today-card h2").text).to eq("Full Body")
       expect(doc.at_css(".today-card .muted").text).to include("2 exercises", "5 sets")
-      expect(doc.at_css(".today-card a.btn-primary")["href"]).to eq(workout_routine_path(routine))
+      expect(doc.at_css(".today-card form")["action"]).to eq(routine_workouts_path(routine))
+      expect(doc.at_css(".today-card button").text).to include("Start")
       expect(doc.css(".week-day").size).to eq(7)
       expect(doc.at_css(".week-day.is-today .week-name").text).to eq("Wed")
       expect(doc.css(".week-day.has-work").size).to eq(2)
@@ -132,22 +133,35 @@ RSpec.describe "Screens", type: :request do
       add(squat, "wednesday", sets: 2)
       add(plank, "wednesday", order: 2, sets: 2, reps: 30, rep_unit: "seconds")
       travel_to(wednesday) do
-        get workout_routine_path(routine)
+        post routine_workouts_path(routine)
+        workout = Workout.last
+        follow_redirect!
         doc = Nokogiri::HTML(response.body)
         expect(doc.at_css(".wk-count").text).to eq("1 / 4")
         expect(doc.at_css("[data-controller=wake-lock]")).to be_present
         expect(doc.at_css(".wk-actions a.btn-ghost")).to be_nil
 
-        get workout_routine_path(routine, step: 1, idx: 1)
+        get workout_path(workout, step: 1, idx: 1)
         doc = Nokogiri::HTML(response.body)
         expect(doc.at_css(".wk-count").text).to eq("2 / 4")
         expect(doc.at_css(".wk-timer")["data-duration"]).to eq("30")
-        expect(doc.at_css(".wk-actions a.btn-ghost")["href"]).to eq(workout_routine_path(routine, step: 1, idx: 0))
+        expect(doc.at_css(".wk-actions a.btn-ghost")["href"]).to eq(workout_path(workout, step: 1, idx: 0))
 
-        get workout_routine_path(routine, step: 2, idx: 0)
+        get workout_path(workout, step: 2, idx: 0)
         back = Nokogiri::HTML(response.body).at_css(".wk-actions a.btn-ghost")
-        expect(back["href"]).to eq(workout_routine_path(routine, step: 1, idx: 1))
+        expect(back["href"]).to eq(workout_path(workout, step: 1, idx: 1))
         expect(response.body).not_to include("tabbar")
+      end
+    end
+
+    it "keeps Turbo from prefetching the next turn, since opening a turn saves your place" do
+      add(squat, "wednesday", sets: 2)
+      travel_to(wednesday) do
+        post routine_workouts_path(routine)
+        follow_redirect!
+        links = Nokogiri::HTML(response.body).css(".wk-actions a")
+        expect(links).not_to be_empty
+        expect(links.map { |a| a["data-turbo-prefetch"] }.uniq).to eq(["false"])
       end
     end
   end

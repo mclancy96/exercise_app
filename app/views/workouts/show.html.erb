@@ -3,7 +3,7 @@
 <% timed = entry.rep_unit.to_s.casecmp?("seconds") %>
 <div class="wk" data-controller="wake-lock">
   <header class="wk-top">
-    <%= link_to routines_path, class: "wk-quit", data: { turbo_confirm: "Quit this workout?" } do %><%= icon("xmark") %> Quit<% end %>
+    <%= link_to root_path, class: "wk-quit", data: { turbo_confirm: "Quit for now? You can resume it from Today." } do %><%= icon("xmark") %> Quit<% end %>
     <div class="wk-meta">
       <strong><%= @routine.name %></strong>
       <span class="muted"><%= @day.titleize %> · Round <%= @step %></span>
@@ -45,10 +45,10 @@
 
   <footer class="wk-actions">
     <% if @prev_params %>
-      <%= link_to workout_routine_path(@routine, @prev_params), class: "btn btn-ghost btn-lg" do %><%= icon("chevron-left") %> Back<% end %>
+      <%= link_to workout_path(@workout, @prev_params), class: "btn btn-ghost btn-lg", data: { turbo_prefetch: false } do %><%= icon("chevron-left") %> Back<% end %>
     <% else %>
       <span></span>
     <% end %>
-    <%= link_to workout_routine_path(@routine, @next_params), class: "btn btn-primary btn-lg wk-next" do %>Next <%= icon("chevron-right") %><% end %>
+    <%= link_to workout_path(@workout, @next_params), class: "btn btn-primary btn-lg wk-next", data: { turbo_prefetch: false } do %>Next <%= icon("chevron-right") %><% end %>
   </footer>
 </div>

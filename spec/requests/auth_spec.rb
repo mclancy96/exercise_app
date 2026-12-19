@@ -110,8 +110,8 @@ RSpec.describe "Sign in, setup and permissions", type: :request do
       expect(RoutineExercise.count).to eq(1)
       patch routine_path(routine), params: { routine: { name: "Mine 2" } }
       expect(routine.reload.name).to eq("Mine 2")
-      get workout_routine_path(routine)
-      expect(response).to have_http_status(:found).or have_http_status(:ok)
+      post routine_workouts_path(routine)
+      expect(response).to have_http_status(:found)
     end
 
     it "keeps the user pages to admins" do

@@ -217,3 +217,23 @@ html.dark .auth-page .pb_card_kit { background-color: var(--surface); }
 svg.icon { width: 1.25em; height: 1.25em; flex: none; vertical-align: -0.2em; }
 .tabbar svg.icon { width: 24px; height: 24px; }
 .btn svg.icon { width: 1.1em; height: 1.1em; }
+
+/* Workout history */
+.inline-form { display: inline; margin: 0; }
+.stats-card { display: flex; align-items: center; gap: 22px; color: var(--text); }
+a.stats-card:hover { border-color: var(--primary-2); }
+.stat { display: flex; flex-direction: column; line-height: 1.15; }
+.stat strong { font-size: 24px; font-weight: 800; }
+.stat span { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.stats-more { margin-left: auto; display: inline-flex; align-items: center; gap: 2px; color: var(--primary); font-weight: 700; font-size: 14px; }
+.stats-wide { flex-wrap: wrap; justify-content: space-between; }
+.stats-wide .stat { min-width: 70px; }
+.history-week .card-title { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.history-week .card-title .muted { font-size: 13px; font-weight: 600; }
+.history-row + .history-row { border-top: 1px solid var(--border); }
+.summary-card { max-width: 520px; margin: 24px auto; text-align: center; }
+.summary-card h1 { font-size: 26px; font-weight: 800; margin: 8px 0 2px; }
+.summary-badge { width: 64px; height: 64px; border-radius: 20px; margin: 0 auto; display: grid; place-items: center; background: linear-gradient(135deg, var(--primary-2), #10b5a6); color: #fff; }
+.summary-badge svg.icon { width: 32px; height: 32px; }
+.summary-stats { margin: 18px 0; padding: 14px; background: var(--surface-2); border-radius: 14px; text-align: left; }
+.summary-actions { display: flex; gap: 10px; justify-content: center; }

@@ -1,10 +1,9 @@
 Rails.application.routes.draw do
   resources :routine_exercises, only: %i[create edit update destroy]
   resources :routines do
-    member do
-      get :workout, to: "workouts#show"
-    end
+    resources :workouts, only: :create
   end
+  resources :workouts, only: %i[index show destroy]
   resources :exercises
   get "up" => "rails/health#show", as: :rails_health_check
   resource :session, only: %i[new create destroy]

@@ -21,7 +21,7 @@
         </div>
       <% end %>
       <div class="routine-actions">
-        <%= link_to workout_routine_path(routine), class: "btn btn-primary btn-sm" do %><%= icon("play") %> Workout<% end %>
+        <%= button_to routine_workouts_path(routine), class: "btn btn-primary btn-sm", form_class: "inline-form" do %><%= icon("play") %> Workout<% end %>
         <%= link_to "Edit", edit_routine_path(routine), class: "btn btn-ghost btn-sm" %>
         <%= button_to "Delete", routine_path(routine), method: :delete, class: "btn btn-danger btn-sm",
                       form: { data: { turbo_confirm: "Delete #{routine.name}, its schedule and its workout history?" } } %>
