@@ -1,0 +1,43 @@
+<%# locals: (routine:, exercises:, last_used:, day:) %>
+<section class="card" id="add">
+  <h2 class="card-title">Add an exercise</h2>
+  <%= form_with url: routine_exercises_path, class: "form-stack", data: { controller: "exercise-picker filter" } do %>
+    <input type="hidden" name="routine_exercise[routine_id]" value="<%= routine.id %>">
+
+    <div class="field">
+      <label for="pick-search">Exercise</label>
+      <input id="pick-search" type="search" class="input" placeholder="Search <%= exercises.size %> exercises" autocomplete="off"
+             data-filter-target="input" data-action="input->filter#apply">
+      <div class="pick-list" role="radiogroup" aria-label="Exercise">
+        <% exercises.each do |exercise| %>
+          <% last = last_used[exercise.id] %>
+          <label class="pick-row" data-filter-target="item" data-text="<%= exercise.name.to_s.downcase %>">
+            <input type="radio" name="routine_exercise[exercise_id]" value="<%= exercise.id %>" required
+                   data-action="exercise-picker#choose" data-sets="<%= last&.sets || 3 %>" data-reps="<%= last&.reps || 12 %>"
+                   data-unit="<%= last&.rep_unit || "reps" %>" data-per-side="<%= last&.per_side ? 1 : 0 %>">
+            <%= exercise_thumb(exercise) %>
+            <span class="row-main"><strong><%= exercise.name %></strong>
+              <% if last %><span class="muted">Last used: <%= prescription(last) %></span><% end %></span>
+          </label>
+        <% end %>
+        <p class="muted empty-note" data-filter-target="none" hidden>No exercises match.</p>
+      </div>
+    </div>
+
+    <fieldset class="field">
+      <legend>Days</legend>
+      <div class="chip-row">
+        <% Routine::DAYS.each do |d| %>
+          <label class="chip-check">
+            <input type="checkbox" name="days[]" value="<%= d %>" <%= "checked" if d == day %>>
+            <span><%= day_label(d, short: true) %></span>
+          </label>
+        <% end %>
+      </div>
+      <span class="muted small">Pick every day it belongs on; it's added to each one.</span>
+    </fieldset>
+
+    <%= render "routine_exercises/fields", item: RoutineExercise.new %>
+    <button type="submit" class="btn btn-primary btn-lg btn-block"><%= icon("plus") %> Add to routine</button>
+  <% end %>
+</section>

@@ -1,9 +1,6 @@
-<%= pb_form_with(model: routine, local: true) do |form| %>
-  <% if routine.errors.any? %>
-    <p class="form-error"><%= routine.errors.full_messages.to_sentence %></p>
-  <% end %>
-  <%= form.text_field :name, props: { label: true } %>
-  <%= form.actions do |action| %>
-    <%= action.submit %>
-  <% end %>
+<%= form_with model: routine, class: "form-stack" do %>
+  <%= render "shared/errors", record: routine %>
+  <%= render "shared/field", label: "Routine name", name: "routine[name]", value: routine.name, required: true,
+             autocapitalize: "words" %>
+  <button type="submit" class="btn btn-primary btn-lg btn-block"><%= routine.new_record? ? "Create routine" : "Save name" %></button>
 <% end %>

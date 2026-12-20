@@ -1,28 +1,61 @@
 <% content_for :title, "Edit #{@routine.name}" %>
-<%= page_header("Edit routine", back: { path: routine_path(@routine), label: @routine.name }) %>
-<section class="card"><%= render "form", routine: @routine %></section>
+<%= page_header(@routine.name, subtitle: "Build the week", back: { path: routine_path(@routine), label: "Done" }) %>
 
-<h2 class="section-title">Schedule</h2>
-<% @routine.active_days.each do |day| %>
-  <section class="card day-card">
-    <h3 class="card-title"><%= day_label(day) %></h3>
-    <ol class="plain-list">
-      <% @routine.scheduled_on(day).each do |item| %>
-        <li class="row">
-          <%= exercise_thumb(item.exercise) %>
-          <div class="row-main">
-            <strong><%= item.exercise.name %></strong>
-            <span class="muted"><%= prescription(item) %> · #<%= item.order %></span>
+<details class="card rename" <%= "open" if @routine.errors.any? %>>
+  <summary>Rename routine</summary>
+  <%= render "form", routine: @routine %>
+</details>
+
+<% Routine::DAYS.each do |day| %>
+  <% items = @routine.scheduled_on(day) %>
+  <section class="card day-card" id="day-<%= day %>">
+    <div class="day-card-head">
+      <h2><%= day_label(day) %> <span class="muted count"><%= items.size %></span></h2>
+      <%= link_to edit_routine_path(@routine, day: day, anchor: "add"), class: "btn btn-ghost btn-sm" do %><%= icon("plus") %> Add<% end %>
+    </div>
+    <% if items.empty? %>
+      <p class="muted rest-note">Rest day, or nothing planned yet.</p>
+    <% else %>
+      <ol class="plain-list">
+        <% items.each_with_index do |item, i| %>
+          <li class="row">
+            <%= exercise_thumb(item.exercise) %>
+            <div class="row-main">
+              <strong><%= item.exercise.name %></strong>
+              <span class="muted"><%= prescription(item) %></span>
+            </div>
+            <div class="row-tools">
+              <%= button_to icon("chevron-up"), move_routine_exercise_path(item, direction: "up"), method: :patch,
+                            class: "icon-btn", disabled: i.zero?, "aria-label": "Move #{item.exercise.name} up", form_class: "inline-form" %>
+              <%= button_to icon("chevron-down"), move_routine_exercise_path(item, direction: "down"), method: :patch,
+                            class: "icon-btn", disabled: i == items.size - 1, "aria-label": "Move #{item.exercise.name} down", form_class: "inline-form" %>
+              <%= link_to icon("pen"), edit_routine_exercise_path(item), class: "icon-btn", "aria-label": "Edit #{item.exercise.name}" %>
+              <%= button_to icon("trash"), routine_exercise_path(item), method: :delete, class: "icon-btn danger",
+                            "aria-label": "Remove #{item.exercise.name}", form_class: "inline-form",
+                            form: { data: { turbo_confirm: "Remove #{item.exercise.name} from #{day_label(day)}?" } } %>
+            </div>
+          </li>
+        <% end %>
+      </ol>
+      <details class="copy-day">
+        <summary>Copy this day to…</summary>
+        <%= form_with url: copy_day_routine_path(@routine), class: "copy-form" do %>
+          <input type="hidden" name="from" value="<%= day %>">
+          <div class="chip-row">
+            <% Routine::DAYS.without(day).each do |d| %>
+              <label class="chip-check"><input type="checkbox" name="to[]" value="<%= d %>"><span><%= day_label(d, short: true) %></span></label>
+            <% end %>
           </div>
-          <%= link_to icon("pen"), edit_routine_exercise_path(item), class: "icon-btn", "aria-label": "Edit #{item.exercise.name}" %>
-          <%= button_to icon("trash"), routine_exercise_path(item), method: :delete, class: "icon-btn danger",
-                        "aria-label": "Remove #{item.exercise.name}",
-                        form: { class: "inline", data: { turbo_confirm: "Remove #{item.exercise.name} from #{day_label(day)}?" } } %>
-        </li>
-      <% end %>
-    </ol>
+          <button type="submit" class="btn btn-ghost btn-sm">Copy</button>
+        <% end %>
+      </details>
+    <% end %>
   </section>
 <% end %>
 
-<h2 class="section-title">Add an exercise</h2>
-<%= render "routine_exercises/form", routine_exercise: @routine_exercise %>
+<%= render "routine_exercises/add_form", routine: @routine, exercises: @exercises, last_used: @last_used, day: @day %>
+
+<section class="card">
+  <h2 class="card-title">More</h2>
+  <%= button_to "Make a copy of this routine", duplicate_routine_path(@routine), class: "btn btn-ghost", form_class: "inline-form" %>
+</section>

@@ -1,0 +1,24 @@
+<%# locals: (item:) — sets, reps, unit and per-side, shared by the add form and the edit screen %>
+<div class="field-row">
+  <div class="field">
+    <label for="re_sets">Sets</label>
+    <input id="re_sets" class="input" type="number" inputmode="numeric" min="1" max="50" name="routine_exercise[sets]"
+           value="<%= item.sets || 3 %>" required>
+  </div>
+  <div class="field">
+    <label for="re_reps">Reps or seconds</label>
+    <input id="re_reps" class="input" type="number" inputmode="numeric" min="1" max="3600" name="routine_exercise[reps]"
+           value="<%= item.reps || 12 %>" required>
+  </div>
+  <div class="field">
+    <label for="re_unit">Unit</label>
+    <input id="re_unit" class="input" name="routine_exercise[rep_unit]" list="rep-units" autocapitalize="none"
+           value="<%= item.rep_unit.presence || "reps" %>" required>
+    <datalist id="rep-units"><option>reps</option><option>seconds</option><option>steps</option><option>cycles</option></datalist>
+  </div>
+</div>
+<input type="hidden" name="routine_exercise[per_side]" value="0">
+<label class="check-row" for="re_per_side">
+  <input type="checkbox" id="re_per_side" name="routine_exercise[per_side]" value="1" <%= "checked" if item.per_side %>>
+  <span><strong>Each side separately</strong><span class="muted small">A right turn, then a left turn for every set.</span></span>
+</label>

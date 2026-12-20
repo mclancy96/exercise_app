@@ -1,7 +1,11 @@
 Rails.application.routes.draw do
-  resources :routine_exercises, only: %i[create edit update destroy]
+  resources :routine_exercises, only: %i[create edit update destroy] do
+    patch :move, on: :member
+  end
   resources :routines do
     resources :workouts, only: :create
+    post :copy_day, on: :member
+    post :duplicate, on: :member
   end
   resources :workouts, only: %i[index show destroy]
   resources :exercises

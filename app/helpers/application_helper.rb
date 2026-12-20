@@ -3,6 +3,8 @@ module ApplicationHelper
   ICONS = {
     "calendar-day" => '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/>' \
                       '<circle cx="12" cy="15" r="1.5"/>',
+    "chevron-up" => '<path d="m18 15-6-6-6 6"/>',
+    "chevron-down" => '<path d="m6 9 6 6 6-6"/>',
     "chevron-left" => '<path d="m15 18-6-6 6-6"/>',
     "chevron-right" => '<path d="m9 18 6-6-6-6"/>',
     "couch" => '<path d="M4 11V8a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v3"/>' \

@@ -76,9 +76,9 @@ RSpec.describe "Screens", type: :request do
     it "shows why a schedule entry couldn't be added" do
       post routine_exercises_path, params: { routine_exercise: { routine_id: routine.id, exercise_id: squat.id,
                                                                  day_of_week: "monday" } }
-      expect(response).to redirect_to(edit_routine_path(routine))
+      expect(response).to redirect_to(edit_routine_path(routine, day: "monday", anchor: "add"))
       follow_redirect!
-      expect(response.body).to include("can&#39;t be blank")
+      expect(response.body).to include("Sets can&#39;t be blank")
     end
   end
 

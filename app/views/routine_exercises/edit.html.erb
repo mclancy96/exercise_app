@@ -1,4 +1,24 @@
 <% content_for :title, "Edit #{@routine_exercise.exercise.name}" %>
 <%= page_header(@routine_exercise.exercise.name, subtitle: "In #{@routine_exercise.routine.name}",
-                back: { path: routine_path(@routine_exercise.routine), label: @routine_exercise.routine.name }) %>
-<%= render "routine_exercises/form", routine_exercise: @routine_exercise %>
+                back: { path: edit_routine_path(@routine_exercise.routine, anchor: "day-#{@routine_exercise.day_of_week}"),
+                        label: "Back to the routine" }) %>
+<section class="card">
+  <%= form_with model: @routine_exercise, class: "form-stack" do %>
+    <%= render "shared/errors", record: @routine_exercise %>
+    <input type="hidden" name="routine_exercise[exercise_id]" value="<%= @routine_exercise.exercise_id %>">
+    <div class="field-row">
+      <div class="field">
+        <label for="re_day">Day</label>
+        <select id="re_day" class="input" name="routine_exercise[day_of_week]">
+          <% Routine::DAYS.each do |d| %><option value="<%= d %>" <%= "selected" if d == @routine_exercise.day_of_week %>><%= day_label(d) %></option><% end %>
+        </select>
+      </div>
+      <div class="field">
+        <label for="re_order">Position that day</label>
+        <input id="re_order" class="input" type="number" inputmode="numeric" min="1" name="routine_exercise[order]" value="<%= @routine_exercise.order %>">
+      </div>
+    </div>
+    <%= render "routine_exercises/fields", item: @routine_exercise %>
+    <button type="submit" class="btn btn-primary btn-lg btn-block">Save</button>
+  <% end %>
+</section>
