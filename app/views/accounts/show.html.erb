@@ -11,36 +11,6 @@
   <p class="muted small">Saved on this device. System follows your phone's setting.</p>
 </section>
 
-<section class="card" id="reminders">
-  <h2 class="card-title">Workout reminders</h2>
-  <%= form_with url: reminder_path, method: :patch, class: "form-stack" do %>
-    <input type="hidden" name="enabled" value="0">
-    <label class="check-row" for="reminders_on">
-      <input type="checkbox" id="reminders_on" name="enabled" value="1" <%= "checked" if current_user.reminders? %>>
-      <span><strong>Remind me on workout days</strong><span class="muted small">A notification from your calendar app, on every day a routine is scheduled.</span></span>
-    </label>
-    <div class="field">
-      <label for="reminder_time">Time</label>
-      <input id="reminder_time" class="input" type="time" name="time" value="<%= current_user.reminder_time.presence || "07:00" %>">
-    </div>
-    <button type="submit" class="btn btn-primary btn-lg btn-block">Save</button>
-  <% end %>
-
-  <% if current_user.reminders? %>
-    <% token = current_user.calendar_token! %>
-    <div class="reminder-link">
-      <%= link_to "Add to Calendar", calendar_url(token: token, format: :ics, protocol: "webcal"), class: "btn btn-ghost btn-lg btn-block" %>
-      <p class="muted small">Opens your calendar app and subscribes to a "Workouts" calendar. It updates itself when you change a routine (your phone checks about hourly).</p>
-      <div class="field">
-        <label for="calendar_url">Or paste this address into a calendar</label>
-        <input id="calendar_url" class="input" readonly value="<%= calendar_url(token: token, format: :ics) %>" onfocus="this.select()">
-      </div>
-      <%= button_to "Make a new link", reset_reminder_path, class: "btn btn-danger btn-sm",
-                    form: { data: { turbo_confirm: "The old link stops working and you'll need to add the calendar again. Continue?" } } %>
-    </div>
-  <% end %>
-</section>
-
 <section class="card">
   <h2 class="card-title">Your account</h2>
   <%= form_with model: @user, url: account_path, method: :patch, class: "form-stack" do %>

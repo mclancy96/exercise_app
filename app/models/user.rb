@@ -14,8 +14,6 @@ class User < ApplicationRecord
   validates :password, length: { minimum: 8, maximum: 72 }, allow_nil: true
   validates :password, presence: true, on: :create, unless: :password_digest?
   validates :password, confirmation: true
-  validates :reminder_time, format: { with: /\A([01]\d|2[0-3]):[0-5]\d\z/, message: "must be a time like 07:30" },
-                            allow_blank: true
   validate :keep_an_admin, on: :update
 
   scope :alphabetical, -> { order(Arel.sql("LOWER(username)")) }
@@ -36,16 +34,6 @@ class User < ApplicationRecord
 
   # Rails 8.0 lets reset links last 15 minutes (newer versions expose this themselves).
   def password_reset_token_expires_in = 15.minutes
-
-  # The private link a calendar app uses to read this user's reminders. Made the first time it's needed.
-  def calendar_token!
-    update_columns(calendar_token: SecureRandom.alphanumeric(32)) if calendar_token.blank?
-    calendar_token
-  end
-
-  def reset_calendar_token! = update_columns(calendar_token: SecureRandom.alphanumeric(32))
-
-  def reminders? = reminder_time.present?
 
   def last_admin? = admin? && User.admins.where.not(id: id).none?
 

@@ -14,10 +14,6 @@ Rails.application.routes.draw do
   resources :passwords, param: :token, only: %i[new create edit update]
   resource :setup, only: %i[new create]
   resource :account, only: %i[show update]
-  resource :reminder, only: :update do
-    post :reset
-  end
-  get "calendar/:token(.:format)" => "calendars#show", as: :calendar, constraints: { token: %r{[^/.]+} }
   namespace :admin do
     resources :users, except: :show
   end

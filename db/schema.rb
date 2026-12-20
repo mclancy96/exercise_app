@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_20_120000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_19_123000) do
   create_table "exercises", force: :cascade do |t|
     t.string "name"
     t.string "description"
@@ -71,9 +71,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_20_120000) do
     t.integer "updated_by_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.string "calendar_token"
-    t.string "reminder_time"
-    t.index ["calendar_token"], name: "index_users_on_calendar_token", unique: true
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["username"], name: "index_users_on_username", unique: true
   end
