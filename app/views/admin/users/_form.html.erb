@@ -4,6 +4,9 @@
              password_required: user.new_record?,
              password_label: user.new_record? ? "Password (8+ characters)" : "New password (leave blank to keep)" %>
   <input type="hidden" name="user[admin]" value="0">
-  <%= pb_rails("checkbox", props: { text: "Admin (can add and edit exercises and manage users)", name: "user[admin]", value: "1", checked: user.admin? }) %>
-  <%= pb_rails("button", props: { text: user.new_record? ? "Create user" : "Save", type: "submit" }) %>
+  <label class="check-row" for="user_admin">
+    <input type="checkbox" id="user_admin" name="user[admin]" value="1" <%= "checked" if user.admin? %>>
+    <span><strong>Admin</strong><span class="muted small">Can add and edit exercises and manage users.</span></span>
+  </label>
+  <button type="submit" class="btn btn-primary btn-lg btn-block"><%= user.new_record? ? "Create user" : "Save" %></button>
 <% end %>

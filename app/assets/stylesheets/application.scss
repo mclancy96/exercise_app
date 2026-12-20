@@ -182,9 +182,10 @@ html.dark .pb_button_kit.pb_button_secondary { background-color: var(--chip); co
 .auth-links { margin-top: 16px; text-align: center; font-size: 14px; font-weight: 600; }
 .auth-card input, .form-stack input { box-sizing: border-box; max-width: 100%; }
 html.dark .auth-page .pb_card_kit { background-color: var(--surface); }
-.user-row { display: flex; gap: 8px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); }
-.user-row a { flex: 1; color: var(--text); }
-.user-row span { opacity: .65; margin-left: 6px; font-size: 14px; }
+.user-row { gap: 10px; }
+.user-row + .user-row { border-top: 1px solid var(--border); }
+.user-email { font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pill-neutral { background: var(--chip); color: var(--muted); }
 
 // ---------- Workout (full-screen, no tab bar) ----------
 .workout-body { background: var(--bg); }
@@ -237,3 +238,14 @@ a.stats-card:hover { border-color: var(--primary-2); }
 .summary-badge svg.icon { width: 32px; height: 32px; }
 .summary-stats { margin: 18px 0; padding: 14px; background: var(--surface-2); border-radius: 14px; text-align: left; }
 .summary-actions { display: flex; gap: 10px; justify-content: center; }
+
+/* App-styled form fields */
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field label { font-size: 14px; font-weight: 700; color: var(--text); }
+.input { width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; color: var(--text); background: var(--surface-2); border: 1.5px solid var(--border); border-radius: 12px; padding: 12px 14px; min-height: 46px; }
+.input:focus { outline: none; border-color: var(--primary-2); box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary-2) 25%, transparent); }
+.check-row { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border: 1.5px solid var(--border); border-radius: 12px; background: var(--surface-2); cursor: pointer; }
+.check-row input { width: 22px; height: 22px; margin: 1px 0 0; flex: none; accent-color: var(--primary-2); }
+.check-row span { display: flex; flex-direction: column; gap: 2px; }
+.btn-block { width: 100%; }
+.form-error { color: var(--danger); font-weight: 600; font-size: 14px; margin: 0; }

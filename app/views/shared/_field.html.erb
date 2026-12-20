@@ -1,0 +1,8 @@
+<%# A labelled text field styled by the app, so it reads in light and dark and fits a phone. %>
+<% id = "field_#{name.to_s.gsub(/\W+/, '_')}" %>
+<div class="field">
+  <label for="<%= id %>"><%= label %></label>
+  <%= tag.input id: id, class: "input", name: name, type: local_assigns.fetch(:type, "text"), value: local_assigns[:value],
+                required: local_assigns.fetch(:required, false), autocomplete: local_assigns[:autocomplete],
+                autocapitalize: local_assigns[:autocapitalize] %>
+</div>

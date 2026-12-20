@@ -17,7 +17,7 @@
     <%= render "shared/errors", record: @user %>
     <%= render "shared/account_fields", user: @user, password_required: false,
                password_label: "New password (leave blank to keep)" %>
-    <%= pb_rails("button", props: { text: "Save", type: "submit" }) %>
+    <button type="submit" class="btn btn-primary btn-lg btn-block">Save</button>
   <% end %>
 </section>
 

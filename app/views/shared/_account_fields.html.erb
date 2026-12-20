@@ -1,4 +1,8 @@
-<%= pb_rails("text_input", props: { label: "Username", name: "user[username]", value: user.username, required: true, input_options: { autocomplete: "username", autocapitalize: "none" } }) %>
-<%= pb_rails("text_input", props: { label: "Email (for password resets)", name: "user[email]", value: user.email, type: "email", required: true, input_options: { autocomplete: "email" } }) %>
-<%= pb_rails("text_input", props: { label: local_assigns[:password_label] || "Password (8+ characters)", name: "user[password]", type: "password", required: local_assigns.fetch(:password_required, true), input_options: { autocomplete: "new-password" } }) %>
-<%= pb_rails("text_input", props: { label: "Confirm password", name: "user[password_confirmation]", type: "password", required: local_assigns.fetch(:password_required, true), input_options: { autocomplete: "new-password" } }) %>
+<%= render "shared/field", label: "Username", name: "user[username]", value: user.username, required: true,
+           autocomplete: "username", autocapitalize: "none" %>
+<%= render "shared/field", label: "Email (for password resets)", name: "user[email]", value: user.email, type: "email",
+           required: true, autocomplete: "email" %>
+<%= render "shared/field", label: local_assigns[:password_label] || "Password (8+ characters)", name: "user[password]",
+           type: "password", required: local_assigns.fetch(:password_required, true), autocomplete: "new-password" %>
+<%= render "shared/field", label: "Confirm password", name: "user[password_confirmation]", type: "password",
+           required: local_assigns.fetch(:password_required, true), autocomplete: "new-password" %>

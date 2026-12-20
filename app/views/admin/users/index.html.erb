@@ -1,16 +1,19 @@
 <% content_for :title, "Users" %>
-<%= pb_rails("flex", props: { justify: "between", vertical: "center", margin_bottom: "sm" }) do %>
-  <%= pb_rails("title", props: { text: "Users", size: 3 }) %>
-  <%= pb_rails("button", props: { text: "Add user", link: new_admin_user_path, size: "sm" }) %>
+<%= page_header "Users", subtitle: pluralize(@users.size, "user"), back: { path: account_path, label: "Me" } do %>
+  <%= link_to new_admin_user_path, class: "btn btn-primary btn-sm" do %><%= icon("plus") %> Add user<% end %>
 <% end %>
-<%= pb_rails("card") do %>
+
+<section class="card list-card">
   <% @users.each do |user| %>
-    <div class="user-row">
-      <%= link_to edit_admin_user_path(user) do %>
-        <strong><%= user.username %></strong> <span><%= user.email %></span>
-      <% end %>
-      <% if user.admin? %><%= pb_rails("pill", props: { text: "admin", variant: "primary", size: "sm" }) %><% end %>
-      <% if user == current_user %><%= pb_rails("pill", props: { text: "you", variant: "neutral", size: "sm" }) %><% end %>
-    </div>
+    <%= link_to edit_admin_user_path(user), class: "row row-link user-row" do %>
+      <span class="thumb thumb-empty" aria-hidden="true"><%= user.username.first.upcase %></span>
+      <div class="row-main">
+        <strong><%= user.username %></strong>
+        <span class="muted user-email"><%= user.email %></span>
+      </div>
+      <% if user.admin? %><span class="pill">Admin</span><% end %>
+      <% if user == current_user %><span class="pill pill-neutral">You</span><% end %>
+      <%= icon("chevron-right", classname: "chev") %>
+    <% end %>
   <% end %>
-<% end %>
+</section>
