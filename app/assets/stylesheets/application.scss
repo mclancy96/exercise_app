@@ -278,3 +278,6 @@ fieldset.field legend { font-size: 14px; font-weight: 700; padding: 0; margin-bo
 .copy-day summary, .rename summary { cursor: pointer; font-weight: 700; color: var(--primary); font-size: 14px; }
 .copy-form { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; margin-top: 10px; }
 .rename[open] summary { margin-bottom: 12px; }
+
+.reminder-link { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 12px; align-items: stretch; }
+.reminder-link .btn-sm { align-self: flex-start; }

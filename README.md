@@ -26,8 +26,17 @@ The image is published to Docker Hub as **`mclancy96/exercise_app`**, so there's
 
 - **Today:** the first screen shows what's scheduled today, with a big **Start** button, and a week strip showing
   how many exercises each day has. On a rest day it tells you what's next.
-- **Routines:** each routine shows its days and exercise count. Open one to see the schedule by day. Edit it to add
-  or remove exercises, and **Workout** runs it.
+- **Routines:** each routine shows its days and exercise count. Open one to see the schedule by day, and **Workout**
+  runs it.
+- **Building a routine:** **Edit** shows one card per weekday. Search the exercise list and tap one to fill in its
+  usual sets, reps and unit (or what you last used for it), tick as many days as you like, and **Add**. The up and
+  down arrows reorder a day, the pencil edits sets and reps, and **Copy this day to…** repeats a whole day on other
+  days. **Make a copy** duplicates the routine and its schedule.
+- **Workout reminders:** under **Me**, turn on reminders and pick a time. The app publishes your schedule as a
+  calendar feed; tap **Add to Calendar** on your iPhone and it shows up as a weekly "Workout" event with an alert
+  on every day a routine is scheduled, at your time. The alerts come from the Calendar app, so this works over plain
+  `http://` (web push needs HTTPS) and with the app closed. The phone re-reads the feed about hourly, so routine
+  changes follow along. The link is private to you; **Make a new link** replaces it if it leaks.
 - **Workout:** one exercise at a time with the set, reps or a countdown timer. Timers beep and vibrate when done, the
   screen stays awake, and **Back** steps back one turn. Exercises done per side get a Right and a Left turn.
 - **History:** tap the streak card on Today (or finish a workout) to see every finished workout by week, with
